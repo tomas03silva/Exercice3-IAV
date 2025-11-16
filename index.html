@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Teletransporte A-Frame com Primitivos</title>
+
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.2.0/dist/aframe-extras.min.js"></script>
+
+
+
+    <script>
+
+        // Componente de Teletransporte Personalizado (Mantido o mesmo)
+
+        AFRAME.registerComponent('teleport-on-click', {
+
+            schema: {
+
+                cameraRig: {type: 'selector', default: '#cameraRig'},
+
+                destination: {type: 'selector'}
+
+            },
+
+
+
+            init: function () {
+
+                var el = this.el;
+
+                var data = this.data;
+
+
+
+                el.addEventListener('click', function (evt) {
+
+                    var cameraRig = data.cameraRig;
+
+                    var destination = data.destination;
+
+
+
+                    if (!cameraRig || !destination) {
+
+                        console.error('Destino ou cameraRig de teletransporte não definido.');
+
+                        return;
+
+                    }
+
+
+
+                    var newPosition = destination.getAttribute('position');
+
+                    
+
+                    // Move o cameraRig para a nova posição (Teletransporte/Blink)
+
+                    cameraRig.setAttribute('position', newPosition);
+
+                    
+
+                    console.log('Teletransportado para: ', newPosition);
+
+                });
+
+            }
+
+        });
+
+
+
+        // Componente para adicionar textura de madeira
+
+        AFRAME.registerComponent('wood-material', {
+
+            init: function () {
+
+                this.el.setAttribute('material', {
+
+                    src: 'https://cdn.glitch.com/b979a405-b0b4-47ef-a0f5-c1d4ee5c2a30%2Fwood_texture.jpg?v=1612444641979', // Exemplo de textura de madeira
+
+                    repeat: '5 5'
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</head>
+
+<body>
+
+
+
+    <a-scene background="color: #ADD8E6"> 
+        <a-entity id="cameraRig" position="0 1.6 0" movement-controls> 
+            <a-entity id="head" camera look-controls position="0 0 0">
+
+                <a-cursor raycaster="objects: .teleport-target; far: 50" fuse="false"></a-cursor>
+
+            </a-entity>
+
+        </a-entity>
+
+
+
+        <a-entity light="type: ambient; color: #BBB"></a-entity>
+
+        <a-entity light="type: directional; color: #FFF; intensity: 0.6" position="-0.5 1 1"></a-entity>
+
+
+
+        <a-entity id="casa1" position="0 0 0">
+            <a-entity id="casa1_pos" position="0 1.6 2" visible="false"></a-entity>
+
+            <a-box id="chao1"
+                position="0 0.05 0"
+                width="8" height="0.1" depth="8"
+                wood-material
+                shadow>
+            </a-box>
+
+            <a-box position="-4 2.05 0" width="0.1" height="4" depth="8" color="#A0522D" shadow></a-box> <a-box position="4 2.05 0" width="0.1" height="4" depth="8" color="#A0522D" shadow></a-box>  <a-box position="0 2.05 -4" width="8" height="4" depth="0.1" color="#A0522D" shadow></a-box> <a-entity position="0 0 4">
+                <a-box position="-2.5 2.05 0" width="2.9" height="4" depth="0.1" color="#A0522D" shadow></a-box> <a-box position="2.5 2.05 0" width="2.9" height="4" depth="0.1" color="#A0522D" shadow></a-box>  <a-box position="0 3.5 0" width="2" height="1" depth="0.1" color="#A0522D" shadow></a-box>   </a-entity>
+
+            <a-box position="0 1.25 3.9" width="1.8" height="2.5" depth="0.1" color="#8B4513" shadow></a-box>
+            <a-sphere position="0.7 1.25 4" radius="0.05" color="#555" shadow></a-sphere> <a-box position="-3.95 2.5 2" width="0.05" height="1.5" depth="1.5" material="color: #87CEEB; opacity: 0.7" shadow></a-box> <a-box position="3.95 2.5 2" width="0.05" height="1.5" depth="1.5" material="color: #87CEEB; opacity: 0.7" shadow></a-box>  <a-cone position="0 4.5 0" radius-bottom="6" radius-top="0.1" height="2" rotation="0 45 0" color="#8B0000" shadow></a-cone>
+
+            <a-box position="3 1.5 0" width="1.5" height="3" depth="0.8" color="#8B4513" shadow></a-box>
+            <a-box position="2.3 1.5 0.4" width="0.05" height="2.8" depth="0.05" color="#555" shadow></a-box> <a-box position="3.7 1.5 0.4" width="0.05" height="2.8" depth="0.05" color="#555" shadow></a-box>
+            
+            <a-entity
+                class="teleport-target"
+                position="0 0.4 -2"
+                rotation="0 0 0" 
+                scale="1 1 1" 
+                gltf-model="source/DamascanTable.glb"
+                teleport-on-click="cameraRig: #cameraRig; destination: #casa2_pos"
+                shadow>
+            </a-entity>
+        </a-entity>
+
+
+
+        <a-entity id="casa2" position="20 0 0" rotation="0 90 0">
+            <a-entity id="casa2_pos" position="20 1.6 2" visible="false"></a-entity>
+
+            <a-box id="chao2"
+                position="0 0.05 0"
+                width="8" height="0.1" depth="8"
+                wood-material
+                shadow>
+            </a-box>
+
+            <a-box position="-4 2.05 0" width="0.1" height="4" depth="8" color="#336699" shadow></a-box>
+            <a-box position="4 2.05 0" width="0.1" height="4" depth="8" color="#336699" shadow></a-box>  
+            <a-box position="0 2.05 -4" width="8" height="4" depth="0.1" color="#336699" shadow></a-box>
+            
+            <a-entity position="0 0 4">
+                <a-box position="-2.5 2.05 0" width="2.9" height="4" depth="0.1" color="#336699" shadow></a-box>
+                <a-box position="2.5 2.05 0" width="2.9" height="4" depth="0.1" color="#336699" shadow></a-box>  
+                <a-box position="0 3.5 0" width="2" height="1" depth="0.1" color="#336699" shadow></a-box>  
+            </a-entity>
+
+            <a-box position="0 1.25 3.9" width="1.8" height="2.5" depth="0.1" color="#8B4513" shadow></a-box>
+            <a-sphere position="0.7 1.25 4" radius="0.05" color="#555" shadow></a-sphere>
+
+            <a-box position="-3.95 2.5 2" width="0.05" height="1.5" depth="1.5" material="color: #87CEEB; opacity: 0.7" shadow></a-box>
+            <a-box position="3.95 2.5 2" width="0.05" height="1.5" depth="1.5" material="color: #87CEEB; opacity: 0.7" shadow></a-box>  
+
+            <a-cone position="0 4.5 0" radius-bottom="6" radius-top="0.1" height="2" rotation="0 45 0" color="#8B0000" shadow></a-cone>
+
+            <a-box position="3 1.5 0" width="1.5" height="3" depth="0.8" color="#8B4513" shadow></a-box>
+            <a-box position="2.3 1.5 0.4" width="0.05" height="2.8" depth="0.05" color="#555" shadow></a-box>
+            <a-box position="3.7 1.5 0.4" width="0.05" height="2.8" depth="0.05" color="#555" shadow></a-box>
+
+            <a-entity
+                class="teleport-target"
+                position="0 0.4 -2"
+                rotation="0 0 0" 
+                scale="1 1 1" 
+                gltf-model="source/DamascanTable.glb"
+                teleport-on-click="cameraRig: #cameraRig; destination: #casa1_pos"
+                shadow>
+            </a-entity>
+            
+            <a-entity
+                position="-3 0.4 -2"
+                rotation="0 45 0" 
+                scale="0.8 0.8 0.8" 
+                gltf-model="source/DamascanTable.glb"
+                shadow>
+            </a-entity>
+        </a-entity>
+
+
+
+        <a-plane
+
+            position="0 -0.05 0"
+
+            rotation="-90 0 0"
+
+            width="50"
+
+            height="50"
+
+            color="#7BC8A4"
+
+            shadow>
+
+        </a-plane>
+
+
+
+    </a-scene>
+
+</body>
+
+</html>
